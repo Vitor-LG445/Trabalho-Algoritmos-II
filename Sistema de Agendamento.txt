@@ -1,0 +1,15 @@
+Grupo: Vitor L., Thaythe, Maria Paula, Paulo, Kaio
+
+Sistema de Agendamento para Prestadores de Serviço
+
+Um sistema que cadastra clientes, serviços e suas informações, e atua como uma agenda registrando o cliente a ser atendido, o serviço que será feito, funcionário que prestará(prestou), sua data e horário e sua duração no horário.
+
+Os clientes vão ter nome, sobrenome, informações de contato (telefone(s), e-mail), endereço se precisar ir para o endereço e taxa de deslocamento se necessário a taxa será somada no preço do serviço quando agendar essa pessoa(taxa fixa).
+
+Características do serviço:
+Nome do serviço, preço, descrição, duração estimada, status(andamento, realizado, cancelado).
+
+Funcionário:
+nome, cpf, telefone, endereço, area de atuação, e-mail, disponibilidade
+
+A interface inicial vai ser a agenda no dia atual com os agendamentos e os horários indo de 05:00 até 23:00 clicando em cima data o usuario pode mudar ela. Ao clicar em um horario vai aparecer uma interface perguntando clientes a ser atendidos, serviços a serem prestados, preço do serviço(s), prestador do serviço e a duração. Após confirmar a agenda vai preencher os horarios de acordo com a duração do serviço com o nome do cliente. Clicando em cima do nome expande os detalhes.
