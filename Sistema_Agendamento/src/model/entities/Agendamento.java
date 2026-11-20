@@ -2,6 +2,7 @@ package model.entities;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 
 public class Agendamento {
     private Integer idAgendamento;
@@ -9,6 +10,7 @@ public class Agendamento {
     private LocalTime horario;
     private StatusAgendamento status;
     private Cliente cliente;
+    private ArrayList<Prestador> prestadores;
 
     public Agendamento(Integer idAgendamento, LocalDate dataAgen, LocalTime horario, StatusAgendamento status, Cliente cliente){
         this.idAgendamento = idAgendamento;
@@ -49,6 +51,25 @@ public class Agendamento {
     public void setStatusAgen(StatusAgendamento novoStatus){
         status = novoStatus;
     }
+
+    public Cliente getCliente(){
+        return cliente;
+    }
+
+    public void setCliente(Cliente novoCliente){
+        cliente = novoCliente;
+    }
+
+    public ArrayList<Prestador> getPrestadores(){
+        return prestadores;
+    }
+
+    public void addPrestadores(Prestador novoPrestador){
+        prestadores.add(novoPrestador);
+    }
+
+    public void remPrestadores(Prestador prestador){
+        int index = prestadores.indexOf(prestador);
+        prestadores.remove(index);
+    }
 }
-
-
