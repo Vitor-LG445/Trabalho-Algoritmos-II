@@ -7,8 +7,8 @@ public class Prestador extends Pessoa{
     private boolean disponibilidade;
     private ArrayList<Servico> servicos = new ArrayList<>();
 
-    public Prestador(Integer id, String nome, String cpf, String email){
-        super(id, nome, cpf, email);
+    public Prestador(Integer id, String nome, String cpf, String email, ArrayList<Telefone> telefones){
+        super(id, nome, cpf, email, telefones);
     }
 
     // public public Prestador(Integer id, String nome, String cpf, String email, Servico servicos){

@@ -1,16 +1,20 @@
 package model.entities;
 
+import java.util.ArrayList;
+
 public abstract class Pessoa {
     protected Integer id;
     protected String nome;
     protected String cpf;
     protected String email;
+    private ArrayList<Telefone> telefones;
 
-    public Pessoa(Integer id, String nome, String cpf, String email){
+    public Pessoa(Integer id, String nome, String cpf, String email, ArrayList<Telefone> telefones){
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
         this.email = email;
+        this.telefones = telefones;
     }
 
     public Integer getId(){
@@ -43,5 +47,18 @@ public abstract class Pessoa {
 
     public void setEmail(String novoEmail){
         email = novoEmail;
+    }
+
+    public ArrayList<Telefone> getTelefones(){
+        return telefones;
+    }
+
+    public void addTelefone(Telefone novoTelefone){
+        telefones.add(novoTelefone);
+    }
+
+    public void removeTelefone(Telefone telefone){
+        int index = telefones.indexOf(telefone);
+        telefones.remove(index);
     }
 }
