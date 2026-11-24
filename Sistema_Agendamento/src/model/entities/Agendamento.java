@@ -3,6 +3,10 @@ package model.entities;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+<<<<<<< Updated upstream
+=======
+import java.util.List;
+>>>>>>> Stashed changes
 
 public class Agendamento {
     private Integer idAgendamento;
@@ -60,6 +64,7 @@ public class Agendamento {
         cliente = novoCliente;
     }
 
+<<<<<<< Updated upstream
     public ArrayList<Prestador> getPrestadores(){
         return prestadores;
     }
@@ -71,5 +76,17 @@ public class Agendamento {
     public void remPrestadores(Prestador prestador){
         int index = prestadores.indexOf(prestador);
         prestadores.remove(index);
+=======
+    public ArrayList<Prestador> getPrestador(){
+        return prestadores;
+    }
+
+    public void addPrestador(Prestador novoPrestador){
+        prestadores.add(novoPrestador);
+    }
+
+    public void remPrestador(Prestador prestador){
+        for
+>>>>>>> Stashed changes
     }
 }
