@@ -6,7 +6,23 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class Main {
+public class Main extends Application {
+    
+    @Override
+    public void start(Stage primaryStage) {
+        try{
+            Parent parent = FXMLLoader.load(getClass().getResource(""));
+            Scene scene = new Scene(parent);
+            primaryStage.setScene(scene);
+            primaryStage.setTitle("Sistema de Agendamento");
+            primaryStage.setResizable(true);
+            primaryStage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         launch(args);
     }

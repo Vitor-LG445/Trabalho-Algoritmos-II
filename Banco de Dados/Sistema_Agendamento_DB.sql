@@ -185,6 +185,8 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`PrestadoresAgendados` (
     ON UPDATE CASCADE)
 ENGINE = InnoDB;
 
+CREATE USER "systemAplication"@"localhost" IDENTIFIED BY "Pass";
+
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

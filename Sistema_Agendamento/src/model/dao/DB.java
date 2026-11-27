@@ -6,8 +6,8 @@ import java.sql.SQLException;
 
 public class DB {
     private static final String URL = "jdbc:mysql://localhost:3306/sistema_agendamento?useSSL=false&allowPublicKeyRetrieval=true";
-    private static final String USER = "root";
-    private static final String PASS = "root";
+    private static final String USER = "systemAplication";
+    private static final String PASS = "Pass";
 
     public static Connection getConnection() {
         try {
