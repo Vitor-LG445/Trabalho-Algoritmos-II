@@ -1,4 +1,4 @@
-package aplication;
+package application;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,7 +11,7 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         try{
-            Parent parent = FXMLLoader.load(getClass().getResource(""));
+            Parent parent = FXMLLoader.load(getClass().getResource("/gui/MainView.fxml"));
             Scene scene = new Scene(parent);
             primaryStage.setScene(scene);
             primaryStage.setTitle("Sistema de Agendamento");
@@ -24,6 +24,7 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) throws Exception {
+        
         launch(args);
     }
 }

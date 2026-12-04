@@ -20,9 +20,9 @@ USE `sistema_agendamento` ;
 CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Endereco` (
   `idEndereco` INT NOT NULL,
   `Cidade` VARCHAR(45) NOT NULL,
-  `Rua` VARCHAR(45) NOT NULL,
-  `Numero` VARCHAR(45) NOT NULL,
-  `Referencia` VARCHAR(45) NULL,
+  `Rua` VARCHAR(50) NOT NULL,
+  `Numero` VARCHAR(7) NOT NULL,
+  `Referencia` VARCHAR(200) NULL,
   PRIMARY KEY (`idEndereco`))
 ENGINE = InnoDB;
 
@@ -52,7 +52,7 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Agendamento` (
   `idAgendamento` INT NOT NULL,
-  `Valor_Pago` DECIMAL(8,2) NULL,
+  `ValorPago` FLOAT NULL,
   `Data` DATE NOT NULL,
   `Horario` TIME NOT NULL,
   `idCliente` INT NOT NULL,
@@ -74,8 +74,8 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Servico` (
   `idServico` INT NOT NULL,
   `Nome` VARCHAR(100) NOT NULL,
-  `Preco` DECIMAL(8,2) NOT NULL,
-  `TaxaDeslocamento` DECIMAL(8,2) NOT NULL,
+  `Preco` FLOAT NOT NULL,
+  `TaxaDeslocamento` FLOAT NOT NULL,
   `Descricao` VARCHAR(255) NULL,
   `DuracaoEstimada` TINYINT NOT NULL,
   PRIMARY KEY (`idServico`),
@@ -89,7 +89,7 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`ServicosAgendados` (
   `idServico` INT NOT NULL,
   `idAgendamento` INT NOT NULL,
-  `ValorServico` DECIMAL(10,2) NOT NULL,
+  `ValorServico` FLOAT NOT NULL,
   PRIMARY KEY (`idServico`, `idAgendamento`),
   INDEX `fk_agendameno_servico_idx` (`idAgendamento` ASC) VISIBLE,
   CONSTRAINT `fk_servicos_agendados`
@@ -185,8 +185,86 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`PrestadoresAgendados` (
     ON UPDATE CASCADE)
 ENGINE = InnoDB;
 
-CREATE USER "systemAplication"@"localhost" IDENTIFIED BY "Pass";
+/*  */
+DELIMITER $$
+CREATE PROCEDURE cadastrarCliente(
+	IN nome_pc VARCHAR(80),
+    IN cpf_pc CHAR(11),
+    IN email_pc VARCHAR(70)
+)
+BEGIN
+	
+END $$
+DELIMITER ;
 
+DELIMITER $$
+CREATE PROCEDURE cadastrarPrestador(
+	IN nome_pc VARCHAR(80),
+    IN cpf_pc CHAR(11),
+    IN email_pc VARCHAR(70)
+)
+BEGIN
+	
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE cadastrarEndereco(
+	IN cidade_pc VARCHAR(45),
+    IN rua_pc VARCHAR(50),
+    IN numero_pc VARCHAR(7),
+    IN referencia_pc VARCHAR(200)
+)
+BEGIN
+	
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE cadastrarTelefoneCli(
+	IN cliente_pc INT,
+    IN ddd_pc CHAR(2),
+    IN numero_pc CHAR(9)
+)
+BEGIN
+	
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE cadastrarTelefonePres(
+	IN prestador_pc INT,
+    IN ddd_pc CHAR(2),
+    IN numero_pc CHAR(9)
+)
+BEGIN
+	
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE cadastrarServico(
+	IN nome_pc VARCHAR(100),
+    IN preco_pc FLOAT,
+    IN taxaDesl_pc FLOAT,
+    IN descricao_pc VARCHAR(255),
+    IN duracaoEst_pc TINYINT
+)
+BEGIN
+	
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE cadastrarAgendamento(
+	IN valorPago FLOAT
+)
+BEGIN
+	
+END $$
+DELIMITER ;
+
+CREATE USER "systemAplication"@"localhost" IDENTIFIED BY "Pass";
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

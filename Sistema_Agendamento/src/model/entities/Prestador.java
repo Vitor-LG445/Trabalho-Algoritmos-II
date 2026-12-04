@@ -1,6 +1,5 @@
 package model.entities;
 
-
 import java.util.ArrayList;
 
 public class Prestador extends Pessoa{

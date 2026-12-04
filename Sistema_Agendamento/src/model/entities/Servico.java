@@ -1,6 +1,5 @@
 package model.entities;
 
-
 public class Servico {
     private Integer idServico;
     private String nome;
