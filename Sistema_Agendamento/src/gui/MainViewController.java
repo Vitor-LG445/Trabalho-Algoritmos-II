@@ -2,6 +2,8 @@ package gui;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import model.dao.ClienteDAO;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -11,6 +13,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.TextField;
 
 public class MainViewController implements Initializable{
 
@@ -39,9 +42,14 @@ public class MainViewController implements Initializable{
 
     @FXML private GridPane agendaGrid;
 
+    //Cabechalho cadastro CLiente
+    // @FXML private TextField txtCadNomeCli;
+
+    private ClienteDAO cliDAO = new ClienteDAO();
+
     @Override 
     @FXML public void initialize(URL url, ResourceBundle rb) {
-        
+        // Executa o que que estiver dentro ao iniciar
     }
 
     // Ações do menu lateral
@@ -57,7 +65,19 @@ public class MainViewController implements Initializable{
     private void abrirCadastroPrestador() {
         // TODO: abrir tela ou modal de cadastro de prestador
     }
-
+    
+    /* 
+    @FXML
+    private void confirmarCadastroClinete(){
+        // Teste para mostrar o que é para acontecer aqui
+        
+        String nome = txtCadNomeCli.getText();
+        
+        cliDAO.cadastrarCliente( nome, null, null, null, null);
+        
+    }
+    */
+   
     // Ações de data
     @FXML
     private void alternarSeletorData() {
