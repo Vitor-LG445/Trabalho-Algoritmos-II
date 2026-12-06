@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Cliente` (
   `nome` VARCHAR(80) NOT NULL,
   `cpf` CHAR(11) NULL,
   `email` VARCHAR(70) NULL,
+  `DDD` CHAR(2) NULL,
+  `Numero` CHAR(9) NULL,
   `endereco` INT NULL,
   PRIMARY KEY (`idCliente`),
   UNIQUE INDEX `cpf_UNIQUE` (`cpf` ASC) VISIBLE,
@@ -76,9 +78,9 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Servico` (
   `idServico` INT NOT NULL AUTO_INCREMENT,
   `Nome` VARCHAR(100) NOT NULL,
   `Preco` DECIMAL(8,2) NOT NULL,
-  `TaxaDeslocamento` DECIMAL(8,2) NOT NULL,
+  `TaxaDeslocamento` DECIMAL(8,2) NOT NULL DEFAULT 0,
   `Descricao` VARCHAR(255) NULL,
-  `DuracaoEstimada` SMALLINT UNSIGNED NOT NULL,
+  `DuracaoEstimada` SMALLINT UNSIGNED NULL,
   PRIMARY KEY (`idServico`),
   UNIQUE INDEX `Nome_UNIQUE` (`Nome` ASC) VISIBLE)
 ENGINE = InnoDB;
@@ -88,9 +90,10 @@ ENGINE = InnoDB;
 -- Table `sistema_agendamento`.`ServicosAgendados`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`ServicosAgendados` (
-  `idServico` INT NOT NULL,
   `idAgendamento` INT NOT NULL,
+  `idServico` INT NOT NULL,
   `ValorServico` DECIMAL(8,2) NOT NULL,
+  `ValorTaxa` DECIMAL(8,2) NULL,
   PRIMARY KEY (`idServico`, `idAgendamento`),
   INDEX `fk_agendamento_servico_idx` (`idAgendamento` ASC) VISIBLE,
   CONSTRAINT `fk_servicos_agendados`
@@ -113,37 +116,13 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Prestadores` (
   `idPrestadores` INT NOT NULL AUTO_INCREMENT,
   `nome` VARCHAR(80) NOT NULL,
   `cpf` CHAR(11) NOT NULL,
-  `email` VARCHAR(70) NOT NULL,
+  `email` VARCHAR(70) NULL,
+  `DDD` CHAR(2) NULL,
+  `Numero` CHAR(9) NULL,
   `Disponibilidade` ENUM('SIM', 'NÃO') NOT NULL DEFAULT 'NÃO',
   PRIMARY KEY (`idPrestadores`),
   UNIQUE INDEX `cpf_UNIQUE` (`cpf` ASC) VISIBLE)
 ENGINE = InnoDB;
-
-
--- -----------------------------------------------------
--- Table `sistema_agendamento`.`Telefone`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Telefone` (
-  `idTelefone` INT NOT NULL AUTO_INCREMENT,
-  `idCliente` INT NULL,
-  `idPrestador` INT NULL,
-  `DDD` CHAR(2) NOT NULL,
-  `Numero` CHAR(9) NOT NULL,
-  PRIMARY KEY (`idTelefone`),
-  INDEX `fk_cliente_telefone_idx` (`idCliente` ASC) VISIBLE,
-  INDEX `fk_prestador_telefone_idx` (`idPrestador` ASC) VISIBLE,
-  CONSTRAINT `fk_cliente_telefone`
-    FOREIGN KEY (`idCliente`)
-    REFERENCES `sistema_agendamento`.`Cliente` (`idCliente`)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE,
-  CONSTRAINT `fk_prestador_telefone`
-    FOREIGN KEY (`idPrestador`)
-    REFERENCES `sistema_agendamento`.`Prestadores` (`idPrestadores`)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE)
-ENGINE = InnoDB;
-
 
 -- -----------------------------------------------------
 -- Table `sistema_agendamento`.`ServicosPrestadores`
@@ -187,15 +166,15 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`PrestadoresAgendados` (
 ENGINE = InnoDB;
 
 
-CREATE USER "systemAplication"@"localhost" IDENTIFIED BY "Pass";
-=======
-
 /*  */
 DELIMITER $$
 CREATE PROCEDURE cadastrarCliente(
 	IN nome_pc VARCHAR(80),
     IN cpf_pc CHAR(11),
-    IN email_pc VARCHAR(70)
+    IN email_pc VARCHAR(70),
+    IN ddd_pc CHAR(2),
+    IN numero_pc CHAR(9),
+    IN enderecoId_pc INT
 )
 BEGIN
 
@@ -205,9 +184,8 @@ BEGIN
 END;
 
 START TRANSACTION;
-	INSERT INTO cliente(nome, cpf, email)
-	VALUES(nome_pc, cpf_pc, email_pc);
-COMMIT;
+	INSERT INTO cliente(nome, cpf, email, DDD, Numero, endereco)
+	VALUES(nome_pc, cpf_pc, email_pc, ddd_pc, numero_pc, enderecoId_pc);
     
 END $$
 DELIMITER ;
@@ -217,6 +195,8 @@ CREATE PROCEDURE cadastrarPrestador(
 	IN nome_pc VARCHAR(80),
     IN cpf_pc CHAR(11),
     IN email_pc VARCHAR(70),
+    IN ddd_pc CHAR(2),
+    IN numero_pc CHAR(9),
     IN disp_pc ENUM('SIM', 'NÃO')
 )
 BEGIN
@@ -226,11 +206,11 @@ BEGIN
 		ROLLBACK;
 	END;
     IF disp_pc IS NOT NULL THEN
-		INSERT INTO prestadores(nome, cpf, email, Disponibilidade)
-		VALUES (nome_pc, cpf_pc, email_pc, disp_pc);
+		INSERT INTO prestadores(nome, cpf, email, DDD, Numero, Disponibilidade)
+		VALUES (nome_pc, cpf_pc, email_pc, ddd_pc, numero_pc, disp_pc);
     ELSE
-		INSERT INTO prestadores(nome, cpf, email)
-		VALUES (nome_pc, cpf_pc, email_pc);
+		INSERT INTO prestadores(nome, cpf, email, DDD, Numero)
+		VALUES (nome_pc, cpf_pc, email_pc, ddd_pc, numero_pc);
 	END IF;
     
 END $$
@@ -257,44 +237,6 @@ END $$
 DELIMITER ;
 
 DELIMITER $$
-CREATE PROCEDURE cadastrarTelefoneCli(
-	IN cliente_pc INT,
-    IN ddd_pc CHAR(2),
-    IN numero_pc CHAR(9)
-)
-BEGIN
-	
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-	BEGIN
-		ROLLBACK;
-	END;
-    
-    INSERT INTO telefone(idCliente, DDD, Numero)
-    VALUES(cliente_pc, ddd_pc, numero_pc);
-    
-END $$
-DELIMITER ;
-
-DELIMITER $$
-CREATE PROCEDURE cadastrarTelefonePres(
-	IN prestador_pc INT,
-    IN ddd_pc CHAR(2),
-    IN numero_pc CHAR(9)
-)
-BEGIN
-
-	DECLARE EXIT HANDLER FOR SQLEXCEPTION
-	BEGIN
-		ROLLBACK;
-	END;
-    
-    INSERT INTO telefone(idPrestador, DDD, Numero)
-    VALUES(prestador_pc, ddd_pc, numero_pc);
-    
-END $$
-DELIMITER ;
-
-DELIMITER $$
 CREATE PROCEDURE cadastrarServico(
 	IN nome_pc VARCHAR(100),
     IN preco_pc DECIMAL(8,2),
@@ -303,7 +245,6 @@ CREATE PROCEDURE cadastrarServico(
     IN duracaoEst_pc SMALLINT
 )
 BEGIN
-
 	DECLARE EXIT HANDLER FOR SQLEXCEPTION
 	BEGIN
 		ROLLBACK;
@@ -337,12 +278,19 @@ BEGIN
 END $$
 DELIMITER ;
 
+DELIMITER $$
+CREATE PROCEDURE prestadoresagendados
+DELIMITER ;
+
 -- CRIA O USUARIO (COMENTE A LINHA SE USUARIO JÁ EXISTE)
-CREATE USER 'systemAplication'@'localhost' IDENTIFIED BY "Pass";
--- CRIA O PAPEL E LIBERA TODAS AS PROCEDURES
-DROP ROLE IF EXISTS 'Sistema';
+ CREATE USER 'systemAplication'@'localhost' IDENTIFIED BY "Pass";
+-- CRIA O PAPEL E LIBERA TODAS AS PROCEDURES (COMENTE A CRICÃO DA ROLE SE JÁ EXISTE)
 CREATE ROLE 'Sistema';
 GRANT EXECUTE ON sistema_agendamento.* TO 'Sistema';
+GRANT INSERT ON sistema_agendamento.servicosprestadores TO 'Sistema';
+GRANT INSERT ON sistema_agendamento.prestadoresagendados TO 'Sistema';
+GRANT INSERT ON sistema_agendamento.servicosagendados TO 'Sistema';
+
 -- DA O PAPEL AO USUÁRIO E COLOCA COMO PADRÃO AO ENTRAR (SÓ MYSQL8.0 OU SUPERIOR)
 GRANT 'Sistema' TO 'systemAplication'@'localhost';
 SET DEFAULT ROLE 'Sistema' TO 'systemAplication'@'localhost';

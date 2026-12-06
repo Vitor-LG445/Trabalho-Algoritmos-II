@@ -6,13 +6,14 @@ public class Prestador extends Pessoa{
     private boolean disponibilidade;
     private ArrayList<Servico> servicos = new ArrayList<>();
 
-    public Prestador(Integer id, String nome, String cpf, String email, ArrayList<Telefone> telefones){
-        super(id, nome, cpf, email, telefones);
+    public Prestador(Integer id, String nome, String cpf, String email, String ddd, String numero){
+        super(id, nome, cpf, email, ddd, numero);
     }
 
-    // public public Prestador(Integer id, String nome, String cpf, String email, Servico servicos){
-    //     super(id, nome, cpf, email);
-    // }
+    public Prestador(Integer id, String nome, String cpf, String email, String ddd, String numero, ArrayList<Servico> servicos){
+        super(id, nome, cpf, email, ddd, numero);
+        this.servicos = servicos;
+    }
 
     public void adicionarServico(Servico novoServico){
         servicos.add(novoServico);

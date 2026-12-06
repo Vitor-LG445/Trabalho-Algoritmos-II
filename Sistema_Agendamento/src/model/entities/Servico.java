@@ -4,17 +4,17 @@ public class Servico {
     private Integer idServico;
     private String nome;
     private Double preco;
+    private Double taxaDeslocamento;
     private String descricao;
     private Integer duracao;
-    private Double taxaDeslocamento;
 
-    public Servico(Integer idServico, String nome, Double preco, String descricao, Integer duracao, Double taxaDeslocamento){
+    public Servico(Integer idServico, String nome, Double preco, Double taxaDeslocamento, String descricao, Integer duracao){
         this.idServico = idServico;
         this.nome = nome;
         this.preco = preco;
+        this.taxaDeslocamento = taxaDeslocamento;
         this.descricao = descricao;
         this.duracao = duracao;
-        this.taxaDeslocamento = taxaDeslocamento;
     }
 
     public Integer getIdServico(){
