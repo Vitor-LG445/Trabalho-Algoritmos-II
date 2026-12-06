@@ -15,6 +15,19 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.TextField;
 
+// adicionados
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.Locale;
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.StackPane;
+
 public class MainViewController implements Initializable{
 
     // Menu lateral
@@ -41,6 +54,34 @@ public class MainViewController implements Initializable{
     @FXML private VBox colunaHorarios;
 
     @FXML private GridPane agendaGrid;
+
+    //Adicionado 
+
+    @FXML private TabPane abasPrincipal;
+    @FXML private Tab tabAgenda;
+    @FXML private Tab tabCliente;
+    @FXML private Tab tabServico;
+    @FXML private Tab tabPrestador;
+    @FXML private ComboBox<Integer> comboDia;
+    @FXML private TextField campoNomeCli;
+    @FXML private TextField campoCpfCli;
+    @FXML private TextField campoEmailCli;
+    @FXML private TextField campoDddCli;
+    @FXML private TextField campoTelefoneCli;
+    @FXML private TextField campoCidadeCli;
+    @FXML private TextField campoRuaCli;
+    @FXML private TextField campoNumeroCli;
+    @FXML private TextField campoReferenciaCli;
+    @FXML private TextField campoNomeServ;
+    @FXML private TextField campoPrecoServ;
+    @FXML private TextArea  campoDescricaoServ;
+    @FXML private TextField campoDuracaoServ;
+    @FXML private TextField campoTaxaServ;
+    @FXML private TextField campoNomePrest;
+    @FXML private TextField campoCpfPrest;
+    @FXML private TextField campoEmailPrest;
+    @FXML private TextField campoDddPrest;
+    @FXML private TextField campoTelefonePrest;
 
     //Cabechalho cadastro CLiente
     // @FXML private TextField txtCadNomeCli;
@@ -91,4 +132,13 @@ public class MainViewController implements Initializable{
         // TODO: atualizar data selecionada, lblAnoAtual, btnSelecionarData e recarregar agendaGrid
         alternarSeletorData();
     }
+
+    private static final String[] MESES = {
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+    };
+
+    private LocalDate dataSelecionada = LocalDate.now();
+
+    
 }
