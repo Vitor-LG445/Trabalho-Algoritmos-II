@@ -55,6 +55,12 @@ public class MainViewController implements Initializable{
 
     @FXML private GridPane agendaGrid;
 
+    @FXML private ScrollPane scrollServicos;
+
+    @FXML private ScrollPane scrollPrestadores;
+
+    @FXML private ScrollPane scrollClientes;
+
     //Adicionado 
 
     @FXML private TabPane abasPrincipal;
@@ -140,5 +146,9 @@ public class MainViewController implements Initializable{
 
     private LocalDate dataSelecionada = LocalDate.now();
 
+    @FXML
+    private void atualizarDiasDisponiveis(){
+        
+    }
     
 }
