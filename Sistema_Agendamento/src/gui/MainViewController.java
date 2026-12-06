@@ -2,7 +2,7 @@ package gui;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import model.dao.ClienteDAO;
+import model.dao.*;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
