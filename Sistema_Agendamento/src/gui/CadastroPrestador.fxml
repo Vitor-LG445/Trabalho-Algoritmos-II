@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: #F4F6FB; -fx-background: #F4F6FB; -fx-border-color: transparent;"
+            xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.CadastroPrestadorController">
+    <content>
+        <VBox spacing="18.0" style="-fx-background-color: #F4F6FB;">
+            <padding><Insets bottom="30.0" left="30.0" right="30.0" top="28.0"/></padding>
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1D2B45;" text="Cadastrar prestador"/>
+                        <Label style="-fx-font-size: 13px; -fx-text-fill: #78849A;" text="Preencha os dados do novo prestador."/>
+                    </children>
+                </VBox>
+
+                <VBox spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #E6EAF2; -fx-border-radius: 14; -fx-border-width: 1;">
+                    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+                    <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #263650;" text="Dados pessoais"/>
+                        <GridPane hgap="14.0" vgap="12.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="70"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="30"/>
+                            </columnConstraints>
+                            <children>
+                                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64718A;" text="NOME COMPLETO"/>
+                                        <TextField fx:id="campoNome" promptText="Ex: Maria Souza" style="-fx-background-radius: 8; -fx-border-color: #E1E6EF; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 9 11 9 11; -fx-font-size: 13px;"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64718A;" text="CPF"/>
+                                        <TextField fx:id="campoCpf" promptText="000.000.000-00" style="-fx-background-radius: 8; -fx-border-color: #E1E6EF; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 9 11 9 11; -fx-font-size: 13px;"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64718A;" text="E-MAIL"/>
+                                        <TextField fx:id="campoEmail" promptText="prestador@email.com" style="-fx-background-radius: 8; -fx-border-color: #E1E6EF; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 9 11 9 11; -fx-font-size: 13px;"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64718A;" text="TELEFONE"/>
+                                        <HBox spacing="6.0">
+                                            <children>
+                                                <TextField fx:id="campoDdd" prefWidth="55.0" promptText="DDD" style="-fx-background-radius: 8; -fx-border-color: #E1E6EF; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 9 11 9 11; -fx-font-size: 13px;"/>
+                                                <TextField fx:id="campoTelefone" promptText="99999-9999" HBox.hgrow="ALWAYS" style="-fx-background-radius: 8; -fx-border-color: #E1E6EF; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 9 11 9 11; -fx-font-size: 13px;"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnCancelar" onAction="#cancelar" prefHeight="42.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #D8DEE9; -fx-border-radius: 8; -fx-text-fill: #4A5568; -fx-font-weight: bold; -fx-cursor: hand;" text="Cancelar"/>
+                        <Button fx:id="btnSalvar" onAction="#salvar" prefHeight="42.0" prefWidth="150.0" style="-fx-background-color: #5367D9; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Salvar prestador"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
