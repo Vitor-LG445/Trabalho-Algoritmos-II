@@ -2,10 +2,11 @@ package model.dao;
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
-
+import model.entities.Cliente;
 import model.entities.Endereco;
 
 public class ClienteDAO {
@@ -80,4 +81,32 @@ public class ClienteDAO {
             }
         }
     }
+
+    public java.util.List<Cliente> listarTodos() {
+    java.util.List<Cliente> lista = new java.util.ArrayList<>();
+    String sql = "SELECT * FROM cliente"; 
+    
+    try (Connection conn = DB.getConnection();
+         PreparedStatement st = conn.prepareStatement(sql);
+         ResultSet rs = st.executeQuery()) {
+         
+        while (rs.next()) {
+            Endereco end = new Endereco(0, "", "", "", "");
+            
+            Cliente c = new Cliente(
+                rs.getInt("id"), 
+                rs.getString("nome"), 
+                rs.getString("cpf"), 
+                rs.getString("email"), 
+                rs.getString("ddd"), 
+                rs.getString("numero"), 
+                end
+            );
+            lista.add(c);
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException("Erro ao listar clientes: " + e.getMessage());
+    }
+    return lista;
+}
 }

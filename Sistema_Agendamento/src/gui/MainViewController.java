@@ -84,22 +84,50 @@ public class MainViewController implements Initializable {
     }
 
     private void gerarCelulasAgenda() {
-        for (int row = 0; row < 35; row++) {
-            for (int col = 0; col < 7; col++) {
-                StackPane cell = new StackPane();
-                cell.setMaxHeight(44.0);
-                cell.setMinHeight(44.0);
-                cell.setPrefHeight(44.0);
-                cell.setMaxWidth(Double.MAX_VALUE);
-                cell.setMinWidth(0.0);
-                cell.setPickOnBounds(true);
-                cell.setStyle("-fx-border-color: transparent #E4E9F1 #DCE2ED transparent; -fx-border-width: 0 1 1 0; -fx-background-color: #FFFFFF;");
-                GridPane.setRowIndex(cell, row);
-                GridPane.setColumnIndex(cell, col);
-                agendaGrid.getChildren().add(cell);
-            }
+    for (int row = 0; row < 35; row++) {
+        // Aqui Vai calcular a hora baseada na linha (ex: row 0 = 05:00, row 1 = 05:30...)
+        int hora = 5 + (row / 2);
+        int minuto = (row % 2) * 30;
+        String horaTexto = String.format("%02d:%02d", hora, minuto);
+
+        for (int col = 0; col < 7; col++) {
+            StackPane cell = new StackPane();
+            cell.setMaxHeight(44.0);
+            cell.setMinHeight(44.0);
+            cell.setPrefHeight(44.0);
+            cell.setMaxWidth(Double.MAX_VALUE);
+            cell.setMinWidth(0.0);
+            cell.setPickOnBounds(true);
+            
+            // Aparência padrão da célula vazia
+            cell.setStyle("-fx-border-color: transparent #E4E9F1 #DCE2ED transparent; -fx-border-width: 0 1 1 0; -fx-background-color: #FFFFFF; -fx-cursor: hand;");
+
+            // Recorta o conteúdo para não vazar da célula
+            javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle();
+            clip.widthProperty().bind(cell.widthProperty());
+            clip.heightProperty().bind(cell.heightProperty());
+            cell.setClip(clip);
+
+            // Guarda a hora e a coluna na célula para usar no clique
+            cell.getProperties().put("hora", horaTexto);
+            cell.getProperties().put("diaColuna", col);
+            cell.getProperties().put("linha", row);
+
+            // Ação de clique
+            cell.setOnMouseClicked(e -> {
+                if (cell.getChildren().isEmpty()) {
+                    abrirFormularioAgendamento(horaTexto, col, cell);
+                } else {
+                    abrirDetalhesAgendamento(cell);
+                }
+            });
+
+            GridPane.setRowIndex(cell, row);
+            GridPane.setColumnIndex(cell, col);
+            agendaGrid.getChildren().add(cell);
         }
     }
+}
 
     // Ações do menu lateral 
     @FXML

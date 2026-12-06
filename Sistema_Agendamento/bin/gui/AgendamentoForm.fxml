@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" style="-fx-background-color: #F4F6FB;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.AgendamentoFormController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+    <children>
+        <Label fx:id="lblTitulo" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1D2B45;" text="Novo Agendamento" />
+        <Label fx:id="lblDataHora" style="-fx-font-size: 14px; -fx-text-fill: #64718A;" text="Data e Hora" />
+
+        <VBox spacing="8.0">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #263650;" text="Cliente:" />
+            <ComboBox fx:id="comboCliente" maxWidth="Infinity" promptText="Selecione o cliente" style="-fx-background-radius: 8; -fx-border-radius: 8;" />
+        </VBox>
+
+        <VBox spacing="8.0">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #263650;" text="Prestador:" />
+            <ComboBox fx:id="comboPrestador" maxWidth="Infinity" promptText="Selecione o prestador" style="-fx-background-radius: 8; -fx-border-radius: 8;" />
+        </VBox>
+
+        <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #263650;" text="Serviços (Segure CTRL para selecionar mais de um):" />
+            <ListView fx:id="listServicos" style="-fx-background-radius: 8; -fx-border-radius: 8;" VBox.vgrow="ALWAYS" />
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button fx:id="btnCancelar" onAction="#cancelar" prefHeight="42.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #D8DEE9; -fx-border-radius: 8; -fx-text-fill: #4A5568; -fx-font-weight: bold; -fx-cursor: hand;" text="Cancelar" />
+                <Button fx:id="btnSalvar" onAction="#salvar" prefHeight="42.0" prefWidth="140.0" style="-fx-background-color: #5367D9; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Salvar Agendamento" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

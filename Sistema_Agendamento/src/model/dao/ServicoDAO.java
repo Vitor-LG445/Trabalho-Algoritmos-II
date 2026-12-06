@@ -1,14 +1,13 @@
 package model.dao;
 
 import java.math.BigDecimal;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.CallableStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
-import java.util.ArrayList;
-import java.util.List;
+import model.entities.Servico;
 
 public class ServicoDAO {
     
@@ -84,6 +83,30 @@ public class ServicoDAO {
             }
         }
     }
-
+    
+    public java.util.List<Servico> listarTodos() {
+    java.util.List<Servico> lista = new java.util.ArrayList<>();
+    String sql = "SELECT * FROM servico";
+    
+    try (Connection conn = DB.getConnection();
+         PreparedStatement st = conn.prepareStatement(sql);
+         ResultSet rs = st.executeQuery()) {
+         
+        while (rs.next()) {
+            Servico s = new Servico(
+                rs.getInt("id"),
+                rs.getString("nome"), 
+                rs.getDouble("preco"), 
+                rs.getDouble("taxa_deslocamento"), 
+                rs.getString("descricao"), 
+                rs.getInt("duracao")
+            );
+            lista.add(s);
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException("Erro ao listar serviços: " + e.getMessage());
+    }
+    return lista;
+}
 
 }

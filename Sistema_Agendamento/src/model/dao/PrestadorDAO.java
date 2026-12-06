@@ -6,8 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.List;
-
+import model.entities.Prestador;
 import model.entities.Servico;
 
 public class PrestadorDAO {
@@ -93,4 +92,29 @@ public class PrestadorDAO {
             }
         }
     }
+
+    public java.util.List<Prestador> listarTodos() {
+    java.util.List<Prestador> lista = new java.util.ArrayList<>();
+    String sql = "SELECT * FROM prestador";
+    
+    try (Connection conn = DB.getConnection();
+         PreparedStatement st = conn.prepareStatement(sql);
+         ResultSet rs = st.executeQuery()) {
+         
+        while (rs.next()) {
+            Prestador p = new Prestador(
+                rs.getInt("id"), 
+                rs.getString("nome"), 
+                rs.getString("cpf"), 
+                rs.getString("email"), 
+                rs.getString("ddd"), 
+                rs.getString("numero")
+            );
+            lista.add(p);
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException("Erro ao listar prestadores: " + e.getMessage());
+    }
+    return lista;
+}
 }
