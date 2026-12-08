@@ -6,6 +6,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import model.dao.ClienteDAO;
+import model.dao.IClienteDAO;
 
 public class CadastroClienteController {
 
@@ -19,7 +20,7 @@ public class CadastroClienteController {
     @FXML private TextField campoNumero;
     @FXML private TextField campoReferencia;
 
-    private ClienteDAO cliDAO = new ClienteDAO();
+    private IClienteDAO cliDAO = new ClienteDAO();
 
     @FXML
     private void salvar() {

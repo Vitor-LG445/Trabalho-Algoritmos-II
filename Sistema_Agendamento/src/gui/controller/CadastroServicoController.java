@@ -6,6 +6,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.dao.ServicoDAO;
+import model.dao.IServicoDAO;
 
 public class CadastroServicoController {
 
@@ -36,7 +37,7 @@ public class CadastroServicoController {
             if (duracaoTxt != null && !duracaoTxt.isBlank()){
                 duracao = Integer.parseInt(duracaoTxt.trim());
             }
-            ServicoDAO dao = new ServicoDAO();
+            IServicoDAO dao = new ServicoDAO();
             dao.cadastrarServico(nome, preco, taxa, descricao, duracao);
 
             new Alert(Alert.AlertType.INFORMATION, "Serviço salvo com sucesso!").showAndWait();

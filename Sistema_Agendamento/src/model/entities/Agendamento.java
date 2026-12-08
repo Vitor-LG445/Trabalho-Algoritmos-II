@@ -100,6 +100,6 @@ public class Agendamento {
 
     @Override
     public String toString(){
-        return "Cliente: " + cliente.getNome() + "\nPrestador: " + prestador.getNome();
+        return "Cliente: " + cliente.getNome() + "Prestador: " + prestador.getNome();
     }
 }
