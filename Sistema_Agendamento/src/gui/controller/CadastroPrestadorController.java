@@ -8,6 +8,8 @@ import javafx.stage.Stage;
 import model.dao.PrestadorDAO;
 import model.entities.Servico;
 
+import model.dao.IPrestadorDAO;
+
 public class CadastroPrestadorController {
 
     @FXML private TextField campoNome;
@@ -30,7 +32,7 @@ public class CadastroPrestadorController {
             String ddd = campoDdd.getText();
             String numero = campoTelefone.getText();
 
-            PrestadorDAO dao = new PrestadorDAO();
+            IPrestadorDAO dao = new PrestadorDAO();
             
             // Passando valores padrão para disponibilidade (true) e lista vazia de serviços
             dao.cadastrarPrestador(nome, cpf, email, ddd, numero, new ArrayList<Servico>());
