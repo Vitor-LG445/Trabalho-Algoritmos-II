@@ -55,12 +55,12 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`Agendamento` (
   `idAgendamento` INT NOT NULL AUTO_INCREMENT,
   `Valor_Pago` DECIMAL(8,2) NULL,
-  `Data` DATE NOT NULL,
+  `DataAgendamento` DATE NOT NULL,
   `Horario` TIME NOT NULL,
   `idCliente` INT NOT NULL,
   `idPrestador` INT NOT NULL,
-  `Desloca` ENUM('SIM', 'NÃO') NOT NULL DEFAULT 'NÃO',
-  `Status` ENUM('EM_ANDAMENTO', 'CANCELADO', 'REALIZADO') NOT NULL DEFAULT 'EM_ANDAMENTO',
+  `Desloca` ENUM('SIM', 'NAO') NOT NULL DEFAULT 'NAO',
+  `StatusAgendamento` ENUM('EM_ANDAMENTO', 'CANCELADO', 'REALIZADO') NOT NULL DEFAULT 'EM_ANDAMENTO',
   PRIMARY KEY (`idAgendamento`),
   INDEX `fk_cliente_agendamentos_idx` (`idCliente` ASC) VISIBLE,
   INDEX `fk_prestador_agendamentos_idx` (`idPrestador` ASC) VISIBLE,
@@ -99,6 +99,7 @@ CREATE TABLE IF NOT EXISTS `sistema_agendamento`.`ServicosAgendados` (
   `idServico` INT NOT NULL,
   `idAgendamento` INT NOT NULL,
   `ValorServico` DECIMAL(10,2) NOT NULL,
+  `TaxaServico` DECIMAL(8,2) NULL,
   PRIMARY KEY (`idServico`, `idAgendamento`),
   INDEX `fk_agendameno_servico_idx` (`idAgendamento` ASC) VISIBLE,
   CONSTRAINT `fk_servicos_agendados`
@@ -154,7 +155,7 @@ BEGIN
 	ROLLBACK;
 END;
 
-START TRANSACTION;
+
 	INSERT INTO cliente(nome, cpf, email, DDD, Telefone, Cidade, Rua, Numero, Referencia)
 	VALUES(nome_pc, cpf_pc, email_pc, ddd_pc, telefone_pc, cidade_pc, rua_pc, numero_pc, referencia_pc);
     
@@ -179,7 +180,7 @@ BEGIN
 		ROLLBACK;
 	END;
     
-    START TRANSACTION;
+    
 	INSERT INTO prestador(nome, cpf, email, DDD, Telefone)
 	VALUES (nome_pc, cpf_pc, email_pc, ddd_pc, telefone_pc);
    
@@ -204,7 +205,7 @@ BEGIN
 		ROLLBACK;
 	END;
     
-    START TRANSACTION;
+   
     INSERT INTO servico(Nome, Preco, TaxaDeslocamento, Descricao, DuracaoEstimada)
     VALUES(nome_pc, preco_pc, taxaDesl_pc, descricao_pc, duracaoEst_pc);
     
@@ -220,7 +221,7 @@ CREATE PROCEDURE cadastrarAgendamento(
     IN horario_pc TIME,
 	IN cliente_pc INT,
     IN prestador_pc INT,
-    IN desloca_pc ENUM('SIM', 'NÃO'),
+    IN desloca_pc ENUM('SIM', 'NAO'),
     IN status_pc ENUM('EM_ANDAMENTO', 'CANCELADO', 'REALIZADO'),
     OUT agendamentoId INT
 )
@@ -231,7 +232,6 @@ BEGIN
 		ROLLBACK;
 	END;
     
-    START TRANSACTION;
     INSERT INTO agendamento(Valor_Pago, DataAgendamento, Horario, idCliente, idPrestador, Desloca, StatusAgendamento)
     VALUES(valorPago_pc, data_pc, horario_pc, cliente_pc, prestador_pc, desloca_pc, status_pc);
     
@@ -259,7 +259,7 @@ BEGIN
 		ROLLBACK;
 	END;
 
-	START TRANSACTION;
+	
 	UPDATE cliente
     SET nome = nome_pc, cpf = cpf_pc, email = email_pc, DDD = ddd_pc, Telefone = telefone_pc, Cidade = cidade_pc, Rua = rua_pc, Numero = numero_pc, Rederencia = referencia_pc
     WHERE idCliente = clienteId_pc;
@@ -282,7 +282,7 @@ BEGIN
 		ROLLBACK;
 	END;
     
-    START TRANSACTION;
+    
     UPDATE prestador
     SET nome = nome_pc, cpf = cpf_pc, email = email_pc, DDD = ddd_pc, Telefone = telefone_pc
     WHERE idPrestador = prestadorId_pc;
@@ -305,7 +305,7 @@ BEGIN
 		ROLLBACK;
 	END;
     
-    START TRANSACTION;
+   
 	UPDATE servico
     SET Nome = nome_pc, Preco = preco_pc, TaxaDeslocamento = taxaDesl_pc, Descricao = descricao_pc, DuracaoEstimada = duracaoEst_pc
 	WHERE idServico = servicoId;
@@ -321,7 +321,7 @@ CREATE PROCEDURE atualizarAgendamento(
     IN horario_pc TIME,
 	IN cliente_pc INT,
     IN prestador INT,
-    IN desloca_pc ENUM('SIM', 'NÃO'),
+    IN desloca_pc ENUM('SIM', 'NAO'),
     IN status_pc ENUM('EM_ANDAMENTO', 'CANCELADO', 'REALIZADO')
 )
 BEGIN
@@ -331,7 +331,7 @@ BEGIN
 		ROLLBACK;
 	END;
     
-    START TRANSACTION;
+    
     UPDATE agendamento
     SET ValorPago = valorPago_pc, DataAgendamento = data_pc, Horario = horario_pc, idCliente = cliente_pc, idPrestador = prestador_pc, Desloca = desloca_pc, StatusAgendamento = status_pc
     WHERE idAgendamento = agendamentoId_pc;
@@ -349,7 +349,7 @@ BEGIN
 		ROLLBACK;
 	END;
 
-	START TRANSACTION;
+	
 	DELETE FROM servico
     WHERE idServico = servicoId_pc;
 END $$
@@ -364,7 +364,7 @@ BEGIN
 	BEGIN
 		ROLLBACK;
 	END;
-	START TRANSACTION;
+	
     
     DELETE FROM agendamento
     WHERE idAgendamento = agendamentoId;
@@ -381,7 +381,7 @@ BEGIN
 	BEGIN
 		ROLLBACK;
 	END;
-	START TRANSACTION;
+	
     
     DELETE FROM cliente
     WHERE idCliente = clienteId;
@@ -398,7 +398,7 @@ BEGIN
 	BEGIN
 		ROLLBACK;
 	END;
-	START TRANSACTION;
+	
     
     DELETE FROM prestador
     WHERE idPrestador = prestadorId;
@@ -419,6 +419,7 @@ GRANT INSERT ON sistema_agendamento.servicosagendados TO 'Sistema';
 -- DA O PAPEL AO USUÁRIO E COLOCA COMO PADRÃO AO ENTRAR (SÓ MYSQL8.0 OU SUPERIOR)
 GRANT 'Sistema' TO 'systemApplication'@'localhost';
 SET DEFAULT ROLE 'Sistema' TO 'systemApplication'@'localhost';
+
 
 
 SET SQL_MODE=@OLD_SQL_MODE;

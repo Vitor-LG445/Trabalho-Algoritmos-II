@@ -17,8 +17,9 @@ import model.entities.Prestador;
 import model.entities.Servico;
 import model.enums.StatusAgendamento;
 
-public class AgendamentoDAO {
+public class AgendamentoDAO implements IAgendamentoDAO{
 
+    @Override
     public int cadastrarAgendamento(
             LocalDate dataAgen,
             LocalTime horario,
@@ -56,7 +57,7 @@ public class AgendamentoDAO {
                 st.setTime(3, Time.valueOf(horario));
                 st.setInt(4, cliente.getId());
                 st.setInt(5, prestador.getId());
-                st.setString(6, Boolean.TRUE.equals(desloca) ? "SIM" : "NÃO");
+                st.setString(6, Boolean.TRUE.equals(desloca) ? "SIM" : "NAO");
                 st.setString(7, status.name());
                 st.registerOutParameter(8, Types.INTEGER);
 
@@ -111,7 +112,7 @@ public class AgendamentoDAO {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException closeEx) {
-                    // log ou tratamento adequado
+                    
                 }
             }
         }

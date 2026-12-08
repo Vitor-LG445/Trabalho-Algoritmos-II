@@ -22,6 +22,7 @@ import model.entities.Cliente;
 import model.entities.Prestador;
 import model.entities.Servico;
 import model.enums.StatusAgendamento;
+import model.dao.IAgendamentoDAO;
 
 public class AgendamentoFormController {
 
@@ -33,6 +34,7 @@ public class AgendamentoFormController {
 
     private StackPane celulaClicada;
     private String horaTexto;
+    private LocalDate dataAgendamento;
 
     @FXML
     public void initialize() {
@@ -74,13 +76,13 @@ public class AgendamentoFormController {
             LocalDate data = LocalDate.now();
             LocalTime hora = LocalTime.parse(horaTexto);
             
-            AgendamentoDAO dao = new AgendamentoDAO(); 
+            IAgendamentoDAO dao = new AgendamentoDAO(); 
             dao.cadastrarAgendamento(
                     data, 
                     hora, 
                     StatusAgendamento.EM_ANDAMENTO,
                     cliente, 
-                    prestador, // Transforma em List 
+                    prestador, // Transforma em List
                     0.0,
                     servicos, 
                     false
@@ -111,6 +113,13 @@ public class AgendamentoFormController {
             e.printStackTrace();
             new Alert(Alert.AlertType.ERROR, "Erro ao salvar: " + e.getMessage()).showAndWait();
         }
+    }
+
+    public void configurarDados(StackPane celula, String hora, LocalDate data) {
+        this.celulaClicada = celula;
+        this.horaTexto = hora;
+        this.dataAgendamento = data;
+        lblDataHora.setText("Data: " + data + " | Horário: " + hora);
     }
 
     @FXML
