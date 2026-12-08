@@ -11,7 +11,7 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         try{
-            Parent parent = FXMLLoader.load(getClass().getResource("/gui/MainView.fxml"));
+            Parent parent = FXMLLoader.load(getClass().getResource("/gui/view/MainView.fxml"));
             Scene scene = new Scene(parent);
             primaryStage.setScene(scene);
             primaryStage.setTitle("Sistema de Agendamento");

@@ -26,7 +26,7 @@ public class ServicoDAO {
         }
 
 
-        String sqlProcedure = ("CALL cadastrarServico(?, ?, ?, ?, ?);");
+        String sqlProcedure = ("CALL cadastrarServico(?, ?, ?, ?, ?, ?);");
         Connection conn = null;
 
         try{
@@ -43,17 +43,12 @@ public class ServicoDAO {
                 if(duracao != null){
                     st.setInt(5, duracao);
                 } else{
-                    st.setNull(6, Types.INTEGER);
+                    st.setNull(5, Types.INTEGER);
                 }
+                st.registerOutParameter(6, Types.INTEGER);
                 
-                boolean hasResultSet = st.execute();
-                if(hasResultSet){
-                    try(ResultSet rs = st.getResultSet()){
-                        if(rs.next()){
-                            servicoId = rs.getInt(1);
-                        }
-                    }
-                }
+                st.execute();
+                servicoId = st.getInt(6);
             }
 
             if(servicoId == 0){
@@ -71,7 +66,7 @@ public class ServicoDAO {
                     throw new RuntimeException("Erro no rollback: " + rollbackEx.getMessage(), rollbackEx);
                 }
             }
-            throw new RuntimeException("Erro ao cadastrar cliente: " + e.getMessage(), e);
+            throw new RuntimeException(e.getMessage(), e);
         } finally {
             if (conn != null){
                 try{
@@ -94,12 +89,12 @@ public class ServicoDAO {
          
         while (rs.next()) {
             Servico s = new Servico(
-                rs.getInt("id"),
+                rs.getInt("idServico"),
                 rs.getString("nome"), 
                 rs.getDouble("preco"), 
-                rs.getDouble("taxa_deslocamento"), 
-                rs.getString("descricao"), 
-                rs.getInt("duracao")
+                rs.getDouble("taxaDeslocamento"), 
+                rs.getString("Descricao"), 
+                rs.getInt("DuracaoEstimada")
             );
             lista.add(s);
         }

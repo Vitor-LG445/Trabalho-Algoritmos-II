@@ -1,4 +1,4 @@
-package gui;
+package gui.controller;
 
 import java.io.IOException;
 import java.net.URL;
@@ -60,6 +60,8 @@ public class MainViewController implements Initializable {
     @FXML private Tab tabServico;
     @FXML private Tab tabPrestador;
 
+
+
     private static final String[] MESES = {
             "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
             "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
@@ -90,6 +92,7 @@ public class MainViewController implements Initializable {
         int minuto = (row % 2) * 30;
         String horaTexto = String.format("%02d:%02d", hora, minuto);
 
+
         for (int col = 0; col < 7; col++) {
             StackPane cell = new StackPane();
             cell.setMaxHeight(44.0);
@@ -108,15 +111,16 @@ public class MainViewController implements Initializable {
             clip.heightProperty().bind(cell.heightProperty());
             cell.setClip(clip);
 
+            int col_cell = col;
             // Guarda a hora e a coluna na célula para usar no clique
             cell.getProperties().put("hora", horaTexto);
-            cell.getProperties().put("diaColuna", col);
+            cell.getProperties().put("diaColuna", col_cell);
             cell.getProperties().put("linha", row);
 
             // Ação de clique
             cell.setOnMouseClicked(e -> {
                 if (cell.getChildren().isEmpty()) {
-                    abrirFormularioAgendamento(horaTexto, col, cell);
+                    abrirFormularioAgendamento(horaTexto, col_cell, cell);
                 } else {
                     abrirDetalhesAgendamento(cell);
                 }
@@ -129,20 +133,30 @@ public class MainViewController implements Initializable {
     }
 }
 
+    private void abrirFormularioAgendamento(String horaTexto, int col, StackPane cell) {
+        // TODO Auto-generated method stub
+        abrirJanela("/gui/view/AgendamentoForm.fxml", "Novo Agendamento");
+    }
+
+    private void abrirDetalhesAgendamento(StackPane cell) {
+        // TODO Auto-generated method stub
+        
+    }
+
     // Ações do menu lateral 
     @FXML
     private void abrirCadastroCliente() {
-        abrirJanela("/gui/CadastroCliente.fxml", "Cadastrar Cliente");
+        abrirJanela("/gui/view/CadastroCliente.fxml", "Cadastrar Cliente");
     }
 
     @FXML
     private void abrirCadastroServico() {
-        abrirJanela("/gui/CadastroServico.fxml", "Cadastrar Serviço");
+        abrirJanela("/gui/view/CadastroServico.fxml", "Cadastrar Serviço");
     }
 
     @FXML
     private void abrirCadastroPrestador() {
-        abrirJanela("/gui/CadastroPrestador.fxml", "Cadastrar Prestador");
+        abrirJanela("/gui/view/CadastroPrestador.fxml", "Cadastrar Prestador");
     }
 
     private void abrirJanela(String caminhoFxml, String titulo) {
@@ -150,19 +164,55 @@ public class MainViewController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(caminhoFxml));
             Parent root = loader.load();
 
+            if (root == null){
+                throw new RuntimeException("Caminho não encontrado!");
+            }
+
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle(titulo);
-            stage.setScene(new Scene(root, 720, 720));
+            stage.setScene(new Scene(root, 820, 720));
             stage.setResizable(false);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
             new Alert(Alert.AlertType.ERROR,
                     "Não foi possível abrir a tela de cadastro:\n" + e.getMessage()).showAndWait();
+        } catch(RuntimeException e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Não foi possível abrir a tela de cadastro:\n" + e.getMessage()).showAndWait();
         }
     }
 
+    // Tentativa de resolução do problema da data
+    /* 
+    private void abrirJanelaAgendamento(String caminhoFxml, String titulo, String hora, String data){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(caminhoFxml));
+            Parent root = loader.load();
+
+            if (root == null){
+                throw new RuntimeException("Caminho não encontrado!");
+            }
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle(titulo);
+            stage.setScene(new Scene(root, 820, 720));
+            stage.setResizable(false);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Não foi possível abrir a tela de cadastro:\n" + e.getMessage()).showAndWait();
+        } catch(RuntimeException e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Não foi possível abrir a tela de cadastro:\n" + e.getMessage()).showAndWait();
+        }
+    }
+*/
     @FXML
     private void alternarSeletorData() {
         boolean exibir = !painelSeletorData.isVisible();
@@ -191,6 +241,7 @@ public class MainViewController implements Initializable {
         }
     }
 
+
     @FXML
     private void confirmarData() {
         Integer dia = comboDia.getValue();
@@ -208,7 +259,8 @@ public class MainViewController implements Initializable {
     }
 
     private void atualizarBotaoData() {
-        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMMM, d  ▾", new Locale("pt", "BR"));
+        Locale ptBr = Locale.forLanguageTag("pt-BR");
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMMM, d  ▾", ptBr);
         String texto = dataSelecionada.format(fmt);
         btnSelecionarData.setText(Character.toUpperCase(texto.charAt(0)) + texto.substring(1));
     }

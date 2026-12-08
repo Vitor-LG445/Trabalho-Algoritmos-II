@@ -12,7 +12,7 @@ public class Agendamento {
     private LocalTime horario;
     private StatusAgendamento status;
     private Cliente cliente;
-    private ArrayList<Prestador> prestadores;
+    private Prestador prestador;
     private Double valorPago;
     private ArrayList<Servico> servicos;
     private Boolean desloca;
@@ -65,17 +65,24 @@ public class Agendamento {
         cliente = novoCliente;
     }
 
-    public ArrayList<Prestador> getPrestadores(){
-        return prestadores;
+    public Prestador getPrestador(){
+        return prestador;
     }
 
-    public void addPrestador(Prestador novoPrestador){
-        prestadores.add(novoPrestador);
+    public void setPrestador(Prestador novoPrestador){
+        prestador = novoPrestador;
     }
 
-    public void remPrestador(Prestador prestador){
-        int index = prestadores.indexOf(prestador);
-        prestadores.remove(index);
+    public Double getValorPago(){
+        return valorPago;
+    }
+
+    public Boolean getDesloca(){
+        return desloca;
+    }
+
+    public void setDesloca(boolean novoDesloca){
+        desloca = novoDesloca;
     }
 
     public ArrayList<Servico> getServicos(){
@@ -89,5 +96,10 @@ public class Agendamento {
     public void remServico(Servico servico){
         int index = servicos.indexOf(servico);
         servicos.remove(index);
+    }
+
+    @Override
+    public String toString(){
+        return "Cliente: " + cliente.getNome() + "\nPrestador: " + prestador.getNome();
     }
 }

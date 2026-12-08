@@ -6,15 +6,15 @@ public abstract class Pessoa {
     protected String cpf;
     protected String email;
     private String ddd;
-    private String numero;
+    private String telefone;
 
-    public Pessoa(Integer id, String nome, String cpf, String email, String ddd, String numero){
+    public Pessoa(Integer id, String nome, String cpf, String email, String ddd, String telefone){
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
         this.email = email;
         this.ddd = ddd;
-        this.numero = numero;
+        this.telefone = telefone;
     }
 
     public Integer getId(){
@@ -57,11 +57,11 @@ public abstract class Pessoa {
         ddd = novoDDD;
     }
 
-    public String getNumero(){
-        return numero;
+    public String gettelefone(){
+        return telefone;
     }
 
-    public void setNumero(String novoNumero){
-        numero = novoNumero;
+    public void settelefone(String novotelefone){
+        telefone = novotelefone;
     }
 }

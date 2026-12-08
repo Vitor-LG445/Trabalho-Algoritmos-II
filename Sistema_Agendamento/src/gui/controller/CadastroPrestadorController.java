@@ -1,4 +1,4 @@
-package gui;
+package gui.controller;
 
 import java.util.ArrayList;
 import javafx.fxml.FXML;
@@ -33,7 +33,7 @@ public class CadastroPrestadorController {
             PrestadorDAO dao = new PrestadorDAO();
             
             // Passando valores padrão para disponibilidade (true) e lista vazia de serviços
-            dao.cadastrarPrestador(nome, cpf, email, ddd, numero, true, new ArrayList<Servico>());
+            dao.cadastrarPrestador(nome, cpf, email, ddd, numero, new ArrayList<Servico>());
 
             new Alert(Alert.AlertType.INFORMATION, "Prestador salvo com sucesso!").showAndWait();
             fechar();

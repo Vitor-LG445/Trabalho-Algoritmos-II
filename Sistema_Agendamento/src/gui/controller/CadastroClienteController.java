@@ -1,4 +1,4 @@
-package gui;
+package gui.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -19,12 +19,12 @@ public class CadastroClienteController {
     @FXML private TextField campoNumero;
     @FXML private TextField campoReferencia;
 
-    private ClienteDAO dao = new ClienteDAO();
+    private ClienteDAO cliDAO = new ClienteDAO();
 
     @FXML
     private void salvar() {
-        if (campoNome.getText().isBlank() || campoCpf.getText().isBlank()) {
-            new Alert(Alert.AlertType.WARNING, "Preencha ao menos nome e CPF.").showAndWait();
+        if (campoNome.getText().isBlank()) {
+            new Alert(Alert.AlertType.WARNING, "Preencha ao menos o nome.").showAndWait();
             return;
         }
 
@@ -32,10 +32,16 @@ public class CadastroClienteController {
             String nome = campoNome.getText();
             String cpf = campoCpf.getText();
             String email = campoEmail.getText();
-            String telefone = campoDdd.getText() + campoTelefone.getText();
-            String endereco = campoCidade.getText() + ", " + campoRua.getText() + ", " + campoNumero.getText();
+            String ddd = campoDdd.getText();
+            String telefone = campoTelefone.getText();
+            String cidade = campoCidade.getText();
+            String rua = campoRua.getText();
+            String numero = campoNumero.getText();
+            String referencia = campoReferencia.getText();
 
-            dao.cadastrarCliente(nome, cpf, email, telefone, endereco);
+            
+            cliDAO.cadastrarCliente(nome, cpf, email, ddd, telefone, cidade, rua, numero, referencia);
+            
 
             new Alert(Alert.AlertType.INFORMATION, "Cliente salvo com sucesso!").showAndWait();
             fechar();

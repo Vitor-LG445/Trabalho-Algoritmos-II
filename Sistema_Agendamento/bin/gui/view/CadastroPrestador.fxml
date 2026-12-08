@@ -12,7 +12,7 @@
 
 <ScrollPane fitToWidth="true" style="-fx-background-color: #F4F6FB; -fx-background: #F4F6FB; -fx-border-color: transparent;"
             xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.CadastroPrestadorController">
+            fx:controller="gui.controller.CadastroPrestadorController">
     <content>
         <VBox spacing="18.0" style="-fx-background-color: #F4F6FB;">
             <padding><Insets bottom="30.0" left="30.0" right="30.0" top="28.0"/></padding>

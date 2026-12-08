@@ -1,4 +1,4 @@
-package gui;
+package gui.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -25,10 +25,17 @@ public class CadastroServicoController {
         try {
             String nome = campoNome.getText();
             double preco = Double.parseDouble(campoPreco.getText().replace(",", ".").trim());
-            double taxa = Double.parseDouble(campoTaxa.getText().replace(",", ".").trim());
+            String taxaTxt = campoTaxa.getText();
+            double taxa = 0;
+            if(taxaTxt != null && !taxaTxt.isBlank()){
+                taxa = Double.parseDouble(taxaTxt.replace(",", ".").trim());
+            }
             String descricao = campoDescricao.getText();
-            int duracao = Integer.parseInt(campoDuracao.getText().trim());
-
+            String duracaoTxt = campoDuracao.getText();
+            int duracao = 0;
+            if (duracaoTxt != null && !duracaoTxt.isBlank()){
+                duracao = Integer.parseInt(duracaoTxt.trim());
+            }
             ServicoDAO dao = new ServicoDAO();
             dao.cadastrarServico(nome, preco, taxa, descricao, duracao);
 

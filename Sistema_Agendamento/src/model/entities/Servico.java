@@ -61,4 +61,9 @@ public class Servico {
         return taxaDeslocamento;
     }
 
+    @Override
+    public String toString(){
+        return nome;
+    }
+
 }

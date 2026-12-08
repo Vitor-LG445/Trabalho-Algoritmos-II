@@ -1,4 +1,4 @@
-package gui;
+package gui.controller;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -63,6 +63,14 @@ public class AgendamentoFormController {
             Prestador prestador = comboPrestador.getValue();
             List<Servico> servicos = listServicos.getSelectionModel().getSelectedItems();
 
+            if(cliente == null || prestador == null){
+                throw new RuntimeException("Selecione um cliente e um prestador");
+            }
+
+            if(horaTexto == null || horaTexto.isEmpty()){
+                throw new RuntimeException("Falha ao pegar o horário");
+            }
+
             LocalDate data = LocalDate.now();
             LocalTime hora = LocalTime.parse(horaTexto);
             
@@ -70,9 +78,9 @@ public class AgendamentoFormController {
             dao.cadastrarAgendamento(
                     data, 
                     hora, 
-                    StatusAgendamento.PENDENTE, 
+                    StatusAgendamento.EM_ANDAMENTO,
                     cliente, 
-                    Collections.singletonList(prestador), // Transforma em List 
+                    prestador, // Transforma em List 
                     0.0,
                     servicos, 
                     false

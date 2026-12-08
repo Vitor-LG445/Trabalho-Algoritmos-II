@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import model.entities.Prestador;
 import model.entities.Servico;
@@ -15,8 +16,7 @@ public class PrestadorDAO {
         String cpf, 
         String email, 
         String ddd,
-        String numero,
-        Boolean disponibilidade, 
+        String telefone,
         ArrayList<Servico> servicos
     ){
 
@@ -42,17 +42,11 @@ public class PrestadorDAO {
                 st.setString(2, cpf);
                 st.setString(3, email);
                 st.setString(4, ddd);
-                st.setString(5, numero);
-                st.setString(6, Boolean.TRUE.equals(disponibilidade) ? "SIM" : "NÃo");
+                st.setString(5, telefone);
+                st.registerOutParameter(6, Types.INTEGER);
 
-                boolean hasResultSet = st.execute();
-                if(hasResultSet){
-                    try(ResultSet rs = st.getResultSet()){
-                        if(rs.next()){
-                            prestadorID = rs.getInt(1);
-                        }
-                    }
-                }
+                st.execute();
+                prestadorID = st.getInt(7);
             }
 
             if(prestadorID == 0){
@@ -103,12 +97,12 @@ public class PrestadorDAO {
          
         while (rs.next()) {
             Prestador p = new Prestador(
-                rs.getInt("id"), 
+                rs.getInt("idPrestador"), 
                 rs.getString("nome"), 
                 rs.getString("cpf"), 
                 rs.getString("email"), 
                 rs.getString("ddd"), 
-                rs.getString("numero")
+                rs.getString("telefone")
             );
             lista.add(p);
         }

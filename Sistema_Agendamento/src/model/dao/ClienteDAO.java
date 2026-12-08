@@ -7,7 +7,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import model.entities.Cliente;
-import model.entities.Endereco;
 
 public class ClienteDAO {
 
@@ -16,14 +15,17 @@ public class ClienteDAO {
         String cpf,
         String email,
         String ddd,
+        String telefone,
+        String cidade,
+        String rua,
         String numero,
-        Endereco endereco
+        String referencia
     ){
         if(nome == null){
             throw new RuntimeException("Nome do cliente não informado");
         }
 
-        String sqlProcedure = ("CALL cadastrarCliente(?, ?, ?, ?, ?, ?);");
+        String sqlProcedure = ("CALL cadastrarCliente(?, ?, ?, ?, ?, ?, ?, ?, ?, ?);");
         Connection conn = null;
         
         try{
@@ -34,28 +36,53 @@ public class ClienteDAO {
 
             try(CallableStatement st = conn.prepareCall(sqlProcedure)){
                 st.setString(1, nome);
-                st.setString(2, cpf);
-                st.setString(3, email);
-                st.setString(4, ddd);
-                st.setString(5, numero);
-                if(endereco != null){
-                    st.setInt(6, endereco.getIdEndereco());
+
+                if (!cpf.isEmpty()){
+                    st.setString(2, cpf);
                 } else{
-                    st.setNull(6, Types.INTEGER);
+                    st.setNull(2, Types.CHAR);
                 }
 
-                boolean hasResultSet = st.execute();
-                if(hasResultSet){
-                    try(ResultSet rs = st.getResultSet()){
-                        if(rs.next()){
-                            clienteId = rs.getInt(1);
-                        }
-                    }
+                if (!email.isEmpty()){
+                    st.setString(3, email);
+                } else {
+                    st.setNull(3, Types.VARCHAR);
                 }
+
+                if (!ddd.isEmpty()){
+                    st.setString(4, ddd);
+                } else{
+                    st.setNull(4, Types.CHAR);
+                }
+                
+                if(!telefone.isEmpty()){
+                    st.setString(5, telefone);
+                } else{
+                    st.setNull(5, Types.CHAR);
+                }
+                
+                if(!cidade.isEmpty()){
+                    st.setString(6, cidade);
+                    st.setString(7, rua);
+                    st.setString(8, numero);
+                    st.setString(9, referencia);
+
+                } else{
+                    st.setNull(6, Types.VARCHAR);
+                    st.setNull(7, Types.VARCHAR);
+                    st.setNull(8, Types.VARCHAR);
+                    st.setNull(9, Types.VARCHAR);
+                }
+
+                st.registerOutParameter(10, Types.INTEGER);
+
+                st.execute();
+
+                clienteId = st.getInt(10);
             }
 
             if(clienteId == 0){
-                throw new SQLException("Não foi possível obter o ID do cliente gerado");
+                throw new RuntimeException("Não foi possível obter o ID do cliente gerado");
             }
 
             conn.commit();
@@ -66,10 +93,10 @@ public class ClienteDAO {
                 try{
                     conn.rollback();
                 } catch(SQLException rollbackEx){
-                    throw new RuntimeException("Erro no rollback: " + rollbackEx.getMessage(), rollbackEx);
+                    throw new RuntimeException(rollbackEx.getMessage(), rollbackEx);
                 }
             }
-            throw new RuntimeException("Erro ao cadastrar cliente: " + e.getMessage(), e);
+            throw new RuntimeException( e.getMessage(), e);
         } finally {
             if (conn != null){
                 try{
@@ -83,30 +110,32 @@ public class ClienteDAO {
     }
 
     public java.util.List<Cliente> listarTodos() {
-    java.util.List<Cliente> lista = new java.util.ArrayList<>();
-    String sql = "SELECT * FROM cliente"; 
-    
-    try (Connection conn = DB.getConnection();
-         PreparedStatement st = conn.prepareStatement(sql);
-         ResultSet rs = st.executeQuery()) {
-         
-        while (rs.next()) {
-            Endereco end = new Endereco(0, "", "", "", "");
+        java.util.List<Cliente> lista = new java.util.ArrayList<>();
+        String sql = "SELECT * FROM cliente"; 
+        
+        try (Connection conn = DB.getConnection();
+            PreparedStatement st = conn.prepareStatement(sql);
+            ResultSet rs = st.executeQuery()) {
             
-            Cliente c = new Cliente(
-                rs.getInt("id"), 
-                rs.getString("nome"), 
-                rs.getString("cpf"), 
-                rs.getString("email"), 
-                rs.getString("ddd"), 
-                rs.getString("numero"), 
-                end
-            );
-            lista.add(c);
+            while (rs.next()) {
+                
+                Cliente c = new Cliente(
+                    rs.getInt("idCliente"), 
+                    rs.getString("nome"), 
+                    rs.getString("cpf"), 
+                    rs.getString("email"), 
+                    rs.getString("ddd"), 
+                    rs.getString("telefone"),
+                    rs.getString("cidade"),
+                    rs.getString("rua"),
+                    rs.getString("numero"),
+                    rs.getString("referencia")
+                );
+                lista.add(c);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao listar clientes: " + e.getMessage());
         }
-    } catch (SQLException e) {
-        throw new RuntimeException("Erro ao listar clientes: " + e.getMessage());
+        return lista;
     }
-    return lista;
-}
 }
