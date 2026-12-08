@@ -134,8 +134,24 @@ public class MainViewController implements Initializable {
 }
 
     private void abrirFormularioAgendamento(String horaTexto, int col, StackPane cell) {
-        // TODO Auto-generated method stub
-        abrirJanela("/gui/view/AgendamentoForm.fxml", "Novo Agendamento");
+        try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/view/AgendamentoForm.fxml"));
+        Parent root = loader.load();
+
+        AgendamentoFormController controller = loader.getController();
+        controller.configurarDados(cell, horaTexto, dataSelecionada);
+
+        Stage stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Novo Agendamento");
+        stage.setScene(new Scene(root, 820, 720));
+        stage.setResizable(false);
+        stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Não foi possível abrir o formulário:\n" + e.getMessage()).showAndWait();
+        }
     }
 
     private void abrirDetalhesAgendamento(StackPane cell) {
@@ -185,34 +201,6 @@ public class MainViewController implements Initializable {
         }
     }
 
-    // Tentativa de resolução do problema da data
-    /* 
-    private void abrirJanelaAgendamento(String caminhoFxml, String titulo, String hora, String data){
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(caminhoFxml));
-            Parent root = loader.load();
-
-            if (root == null){
-                throw new RuntimeException("Caminho não encontrado!");
-            }
-
-            Stage stage = new Stage();
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setTitle(titulo);
-            stage.setScene(new Scene(root, 820, 720));
-            stage.setResizable(false);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR,
-                    "Não foi possível abrir a tela de cadastro:\n" + e.getMessage()).showAndWait();
-        } catch(RuntimeException e) {
-            e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR,
-                    "Não foi possível abrir a tela de cadastro:\n" + e.getMessage()).showAndWait();
-        }
-    }
-*/
     @FXML
     private void alternarSeletorData() {
         boolean exibir = !painelSeletorData.isVisible();

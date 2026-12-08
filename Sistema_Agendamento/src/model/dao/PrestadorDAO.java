@@ -9,8 +9,11 @@ import java.sql.Types;
 import java.util.ArrayList;
 import model.entities.Prestador;
 import model.entities.Servico;
+import java.util.List;
 
-public class PrestadorDAO {
+public class PrestadorDAO implements IPrestadorDAO{
+    
+    @Override
     public int cadastrarPrestador(
         String nome, 
         String cpf, 
@@ -46,7 +49,7 @@ public class PrestadorDAO {
                 st.registerOutParameter(6, Types.INTEGER);
 
                 st.execute();
-                prestadorID = st.getInt(7);
+                prestadorID = st.getInt(6);
             }
 
             if(prestadorID == 0){
@@ -87,8 +90,9 @@ public class PrestadorDAO {
         }
     }
 
-    public java.util.List<Prestador> listarTodos() {
-    java.util.List<Prestador> lista = new java.util.ArrayList<>();
+    @Override
+    public List<Prestador> listarTodos() {
+    List<Prestador> lista = new java.util.ArrayList<>();
     String sql = "SELECT * FROM prestador";
     
     try (Connection conn = DB.getConnection();

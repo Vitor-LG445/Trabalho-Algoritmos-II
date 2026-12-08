@@ -7,9 +7,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import model.entities.Cliente;
+import java.util.List;
 
-public class ClienteDAO {
+public class ClienteDAO implements IClienteDAO{
 
+    @Override
     public int cadastrarCliente(
         String nome,
         String cpf,
@@ -37,42 +39,56 @@ public class ClienteDAO {
             try(CallableStatement st = conn.prepareCall(sqlProcedure)){
                 st.setString(1, nome);
 
-                if (!cpf.isEmpty()){
+                if (cpf != null && !cpf.isEmpty()){
                     st.setString(2, cpf);
                 } else{
                     st.setNull(2, Types.CHAR);
                 }
 
-                if (!email.isEmpty()){
+                if (email != null && !email.isEmpty()){
                     st.setString(3, email);
                 } else {
                     st.setNull(3, Types.VARCHAR);
                 }
 
-                if (!ddd.isEmpty()){
+                if (ddd != null && !ddd.isEmpty() && !ddd.isBlank()){
                     st.setString(4, ddd);
                 } else{
                     st.setNull(4, Types.CHAR);
                 }
                 
-                if(!telefone.isEmpty()){
+                if(telefone != null && !telefone.isEmpty() && !telefone.isBlank()){
                     st.setString(5, telefone);
                 } else{
                     st.setNull(5, Types.CHAR);
                 }
                 
-                if(!cidade.isEmpty()){
+                if(cidade != null && !cidade.isEmpty() && !cidade.isBlank()){
                     st.setString(6, cidade);
-                    st.setString(7, rua);
-                    st.setString(8, numero);
-                    st.setString(9, referencia);
 
                 } else{
                     st.setNull(6, Types.VARCHAR);
+                }
+
+                if(rua != null && !rua.isEmpty() && !rua.isBlank()){
+                    st.setString(7, rua);
+                } else{
                     st.setNull(7, Types.VARCHAR);
+                }
+
+                if(numero != null && !numero.isEmpty() && !numero.isBlank()){
+                    st.setString(8, numero);
+                } else{
                     st.setNull(8, Types.VARCHAR);
+                }
+
+                if(referencia != null && !referencia.isEmpty() && !referencia.isBlank()){
+                    st.setString(9, referencia);
+                } else{
                     st.setNull(9, Types.VARCHAR);
                 }
+
+
 
                 st.registerOutParameter(10, Types.INTEGER);
 
@@ -109,8 +125,9 @@ public class ClienteDAO {
         }
     }
 
-    public java.util.List<Cliente> listarTodos() {
-        java.util.List<Cliente> lista = new java.util.ArrayList<>();
+    @Override 
+    public List<Cliente> listarTodos() {
+        List<Cliente> lista = new java.util.ArrayList<>();
         String sql = "SELECT * FROM cliente"; 
         
         try (Connection conn = DB.getConnection();

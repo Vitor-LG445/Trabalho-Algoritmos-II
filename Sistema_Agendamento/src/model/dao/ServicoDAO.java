@@ -8,8 +8,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import model.entities.Servico;
+import java.util.List;
 
-public class ServicoDAO {
+public class ServicoDAO implements IServicoDAO{
     
     public int cadastrarServico(
         String nome,
@@ -79,8 +80,9 @@ public class ServicoDAO {
         }
     }
     
-    public java.util.List<Servico> listarTodos() {
-    java.util.List<Servico> lista = new java.util.ArrayList<>();
+    @Override
+    public List<Servico> listarTodos() {
+    List<Servico> lista = new java.util.ArrayList<>();
     String sql = "SELECT * FROM servico";
     
     try (Connection conn = DB.getConnection();
