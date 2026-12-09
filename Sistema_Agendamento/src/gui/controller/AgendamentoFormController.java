@@ -73,13 +73,12 @@ public class AgendamentoFormController {
                 throw new RuntimeException("Falha ao pegar o horário");
             }
 
-            LocalDate data = LocalDate.now();
             LocalTime hora = LocalTime.parse(horaTexto);
             
             IAgendamentoDAO dao = new AgendamentoDAO(); 
             dao.cadastrarAgendamento(
-                    data, 
-                    hora, 
+                    dataAgendamento, 
+                    hora,
                     StatusAgendamento.EM_ANDAMENTO,
                     cliente, 
                     prestador, // Transforma em List

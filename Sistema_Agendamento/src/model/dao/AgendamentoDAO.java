@@ -72,11 +72,11 @@ public class AgendamentoDAO implements IAgendamentoDAO{
             if (servicos != null && !servicos.isEmpty()) {
                 try (PreparedStatement stSer = conn.prepareStatement(sqlServico)) {
                     for (Servico ser : servicos) {
-                        stSer.setInt(1, agendamentoId);
-                        stSer.setInt(2, ser.getIdServico());
+                        stSer.setInt(1, ser.getIdServico());
+                        stSer.setInt(2, agendamentoId);
                         stSer.setBigDecimal(3, BigDecimal.valueOf(ser.getPreco()));
                         
-                        if(desloca){
+                        if(Boolean.TRUE.equals(desloca)){
                             Double taxaDesl = ser.getTaxaDeslocamento();
 
                             if(taxaDesl == null){
@@ -108,6 +108,7 @@ public class AgendamentoDAO implements IAgendamentoDAO{
             throw new RuntimeException("Erro ao cadastrar agendamento: " + e.getMessage(), e);
         } finally {
             if (conn != null) {
+
                 try {
                     conn.setAutoCommit(true);
                     conn.close();

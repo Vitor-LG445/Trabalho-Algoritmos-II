@@ -152,6 +152,9 @@ public class MainViewController implements Initializable {
             new Alert(Alert.AlertType.ERROR,
                     "Não foi possível abrir o formulário:\n" + e.getMessage()).showAndWait();
         }
+        finally{
+            
+        }
     }
 
     private void abrirDetalhesAgendamento(StackPane cell) {

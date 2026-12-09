@@ -150,12 +150,6 @@ CREATE PROCEDURE cadastrarCliente(
 )
 BEGIN
 
-DECLARE EXIT HANDLER FOR SQLEXCEPTION
-BEGIN
-	ROLLBACK;
-END;
-
-
 	INSERT INTO cliente(nome, cpf, email, DDD, Telefone, Cidade, Rua, Numero, Referencia)
 	VALUES(nome_pc, cpf_pc, email_pc, ddd_pc, telefone_pc, cidade_pc, rua_pc, numero_pc, referencia_pc);
     
@@ -174,11 +168,6 @@ CREATE PROCEDURE cadastrarPrestador(
     OUT prestadorId INT
 )
 BEGIN
-	
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-	BEGIN
-		ROLLBACK;
-	END;
     
     
 	INSERT INTO prestador(nome, cpf, email, DDD, Telefone)
@@ -200,11 +189,6 @@ CREATE PROCEDURE cadastrarServico(
     OUT servicoId INT
 )
 BEGIN
-	DECLARE EXIT HANDLER FOR SQLEXCEPTION
-	BEGIN
-		ROLLBACK;
-	END;
-    
    
     INSERT INTO servico(Nome, Preco, TaxaDeslocamento, Descricao, DuracaoEstimada)
     VALUES(nome_pc, preco_pc, taxaDesl_pc, descricao_pc, duracaoEst_pc);
@@ -226,11 +210,6 @@ CREATE PROCEDURE cadastrarAgendamento(
     OUT agendamentoId INT
 )
 BEGIN
-
-	DECLARE EXIT HANDLER FOR SQLEXCEPTION
-	BEGIN
-		ROLLBACK;
-	END;
     
     INSERT INTO agendamento(Valor_Pago, DataAgendamento, Horario, idCliente, idPrestador, Desloca, StatusAgendamento)
     VALUES(valorPago_pc, data_pc, horario_pc, cliente_pc, prestador_pc, desloca_pc, status_pc);
